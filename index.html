@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Truth Teller & Face Scanner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- SVG Filter for Liquid Effect -->
+    <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="liquid">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="liquid" />
+          <feComposite in="SourceGraphic" in2="liquid" operator="atop"/>
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bubble bubble1"></div>
+        <div class="bubble bubble2"></div>
+        <div class="bubble bubble3"></div>
+        <div class="bubble bubble4"></div>
+    </div>
+
+    <div class="main-container">
+        <header>
+            <h1 class="glow-text">The Truth Teller 💧</h1>
+        </header>
+
+        <div class="liquid-tabs">
+            <button class="tab-btn active" onclick="switchTab('destiny')">Destiny Scanner</button>
+            <button class="tab-btn" onclick="switchTab('face')">Face Scanner (Real Camera)</button>
+        </div>
+
+        <!-- DESTINY TAB -->
+        <div id="destiny-tab" class="tab-content active">
+            <div class="glass-drop drop-card" id="input-card">
+                <h2>Who's getting roasted?</h2>
+                <div class="input-container">
+                    <input type="text" id="userName" placeholder="Enter your full name" autocomplete="off">
+                </div>
+                
+                <div class="input-container">
+                    <select id="birthMonth">
+                        <option value="" disabled selected>Select Birth Month</option>
+                        <option value="1">January (Mistake)</option>
+                        <option value="2">February (Nibba/Nibbi)</option>
+                        <option value="3">March (Exams victim)</option>
+                        <option value="4">April (Fool by birth)</option>
+                        <option value="5">May (Garmi ka nateeja)</option>
+                        <option value="6">June (Barsaat ki galti)</option>
+                        <option value="7">July (Overthinker)</option>
+                        <option value="8">August (Legend... in your mind)</option>
+                        <option value="9">September (9 months after New Year)</option>
+                        <option value="10">October (Diwali ka patakha)</option>
+                        <option value="11">November (Sardi ka asar)</option>
+                        <option value="12">December (Bacha hua stock)</option>
+                    </select>
+                </div>
+
+                <div class="gender-selection">
+                    <label class="gender-btn">
+                        <input type="radio" name="gender" value="boy" checked>
+                        <span class="gender-content">Maa ka Ladla 👦</span>
+                    </label>
+                    <label class="gender-btn">
+                        <input type="radio" name="gender" value="girl">
+                        <span class="gender-content">Papa ki Pari 👧</span>
+                    </label>
+                </div>
+
+                <button class="liquid-btn" onclick="revealTruth()">Show My Reality</button>
+            </div>
+
+            <!-- Loading UI -->
+            <div id="loading-area" class="glass-drop hidden">
+                <div class="water-ripple"></div>
+                <h3 id="loading-text" class="glow-text">Summoning the Gods...</h3>
+            </div>
+
+            <!-- Result UI -->
+            <div id="result-area" class="glass-drop hidden result-card">
+                <h2 id="result-title" class="glow-text">Here is your true form!</h2>
+                
+                <div class="image-wrapper">
+                    <img id="result-image" src="" alt="Result Image">
+                </div>
+                
+                <p id="result-desc" class="savage-text"></p>
+                <button class="liquid-btn secondary" onclick="resetDestiny()">Try Another Victim</button>
+            </div>
+        </div>
+
+        <!-- FACE SCANNER TAB -->
+        <div id="face-tab" class="tab-content">
+            <div class="glass-drop drop-card">
+                <h2>Real-time Beauty Scanner 📸</h2>
+                <p class="subtitle">Please allow camera access!</p>
+                
+                <div class="camera-frame">
+                    <!-- Real webcam video element -->
+                    <video id="webcam" autoplay playsinline></video>
+                    <!-- Overlay canvas for snapshot -->
+                    <canvas id="snapshot" class="hidden"></canvas>
+                    
+                    <div id="camera-overlay" class="camera-overlay">
+                        <span id="camera-status">Waiting for Camera Access...</span>
+                    </div>
+                    <div class="scan-laser hidden" id="scan-laser"></div>
+                </div>
+
+                <button class="liquid-btn" id="scan-btn" onclick="takeSnapshot()" disabled>Take Picture & Analyse</button>
+            </div>
+
+            <div id="face-error" class="glass-drop hidden fatal-error">
+                <h1 class="blink-text">CRITICAL SYSTEM FAILURE!</h1>
+                <h2 class="ja-muh-dho">"Ja Muh Dho Ke Aaa! 🧼🤣"</h2>
+                <p>Error Code 404: Beauty could not be found.<br>The camera lens has cracked due to extreme conditions!</p>
+                <button class="liquid-btn red-btn" onclick="resetCamera()">Restart Camera</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fallback images hidden logic -->
+    <script src="script.js"></script>
+</body>
+</html>
